@@ -1,0 +1,21 @@
+{
+  "mode": "ubuntu",
+  "modes": {
+    "ubuntu": {
+      "scripts": [
+        "docker_loadbalancer_apache_qa.sh",
+        "docker_postgres_qa.sh",
+        "docker_tomcat.sh"
+      ],
+      "db_mem": "4GB"
+    },
+    "로키 리눅스": {
+      "scripts": [
+        "docker_loadbalancer_apache_qa.sh",
+        "docker_postgres.sh",
+        "docker_tomcat.sh"
+      ],
+      "db_mem": "2GB"
+    }
+  }
+}

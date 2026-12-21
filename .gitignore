@@ -1,0 +1,26 @@
+# 키 파일 (절대 올리지 않음)
+*.pem
+*.ppk
+*.key
+*.p12
+id_rsa*
+key/
+test-server/keys/
+
+# 입력값·실행 결과 (비밀번호가 들어갈 수 있음)
+profiles/
+properties/
+generated/
+servers/
+logs/
+selftest.txt
+db_auto.env
+
+# 실행 환경·빌드 결과 (용량이 큼)
+runtime/
+.venv/
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
