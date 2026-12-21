@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ 1. Setting
+    log4j.xml은 classpath가 잡힌 어디에나 넣을수 있다.
+    Logger log = Logger.getLogger("user"); 와 같이 특정 로깅을 정의 할땐 loger 태그를 써서 구현한다.
+ 2. LogLevel
+    FATAL : 가장 크리티컬한 에러가 일어 났을 때 사용합니다.
+    ERROR : 일반 에러가 일어 났을 때 사용합니다.
+    WARN  : 에러는 아니지만 주의할 필요가 있을 때 사용합니다.
+    INFO  : 일반 정보를 나타낼 때 사용합니다.
+    DEBUG : 일반 정보를 상세히 나타낼 때 사용합니다.
+    additivity=false 상위 appender 로그를 추가적으로 발생시키는 옵션으로 false값이 기본
+ 3. Log4J - PatternLayout에서 지원하는 패턴
+    %p  debug, info, warn, error, fatal 등의 priority 가 출력된다.
+    %m  로그내용이 출력됩니다
+    %d  로깅 이벤트가 발생한 시간을 기록합니다. 포맷은 %d{HH:mm:ss, SSS}, %d{yyyy MMM dd HH:mm:ss, SSS}같은 형태로 사용하며 SimpleDateFormat에 따른 포맷팅을 하면 된다
+    %t  로그이벤트가 발생된 쓰레드의 이름을 출력합니다.
+    %%  % 표시를 출력하기 위해 사용한다.
+    %n  플랫폼 종속적인 개행문자가 출력된다. \r\n 또는 \n 일것이다.
+    %c  카테고리를 표시합니다 예) 카테고리가 a.b.c 처럼 되어있다면 %c{2}는 b.c가 출력됩니다.
+    %C  클래스명을 포시합니다 예)클래스구조가 org.apache.xyz.SomeClass 처럼 되어있다면 %C{2}는 xyz.SomeClass 가 출력됩니다
+    %F  로깅이 발생한 프로그램 파일명을 나타냅니다.
+    %l  로깅이 발생한 caller의 정보를 나타냅니다
+    %L  로깅이 발생한 caller의 라인수를 나타냅니다
+    %M  로깅이 발생한 method 이름을 나타냅니다.
+    %r  어플리케이션 시작 이후 부터 로깅이 발생한 시점의 시간(milliseconds)
+    %x  로깅이 발생한 thread와 관련된 NDC(nested diagnostic context)를 출력합니다.
+    %X  로깅이 발생한 thread와 관련된 MDC(mapped diagnostic context)를 출력합니다.
+ 4. 환경변수 참조 fileName="${env:LOG_PATH}" 자바옵션 참조 fileName="${sys:LOG_PATH}"
+ -->
+<Configuration status="INFO">
+    <Appenders>
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%n
+/*----------------------------------------------------------------------------------------------------------------------%n
+ * [%p : %d{yyyy-MM-dd HH:mm:ss.SSS}]%n
+ *--------------------------------------------------------------------------------------------------------------------*/%n
+%message%n"/>
+        </Console>
+        <File name="errfile" append="true" ignoreExceptions="false">
+            <FileName>logs/@@PROJECT@@.err</FileName>
+            <PatternLayout>
+                <Pattern>=========== %d{yyyy-MMM-dd HH:mm:ss a} [%t] %-5level %logger{36} ===========%n %msg%n</Pattern>
+            </PatternLayout>
+        </File>
+        <RollingFile name="biztask" append="true" ignoreExceptions="false">
+            <FileName>logs/BIZ_TASK.log</FileName>
+            <FilePattern>logs/BIZ_TASK_%d{yyyy-MM-dd}.log</FilePattern>
+            <PatternLayout>
+                <Pattern> [ %d{yyyy-MM-dd HH:mm:ss} ] %msg%n</Pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+            </Policies>
+            <DefaultRolloverStrategy>
+                <Delete basePath="logs" maxDepth="1">
+                    <IfLastModified age="30d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+        <RollingFile name="framelg" append="true" ignoreExceptions="false">
+            <FileName>logs/@@PROJECT@@.log</FileName>
+            <FilePattern>logs/@@PROJECT@@_%d{yyyy-MM-dd}.log</FilePattern>
+            <PatternLayout>
+                <Pattern> [ %d{yyyy-MM-dd HH:mm:ss} ] %msg%n</Pattern>
+            </PatternLayout>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+            </Policies>
+            <DefaultRolloverStrategy>
+                <Delete basePath="logs" maxDepth="1">
+                    <IfLastModified age="30d"/>
+                </Delete>
+            </DefaultRolloverStrategy>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Root level="ERROR">
+            <AppenderRef ref="errfile"/>
+        </Root>
+        <Logger name="com.example.frame" level="DEBUG" additivity="false">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="framelg"/>
+        </Logger>
+        <Logger name="__JAVA_SRC__" level="DEBUG" additivity="false">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="biztask"/>
+        </Logger>
+    </Loggers>
+</Configuration>
