@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="8005" shutdown="SHUTDOWN">
+    <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener"/>
+    <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener"/>
+    <Service name="Catalina">
+        <Connector URIEncoding="UTF-8"
+                   maxKeepAliveRequests="1"
+                   connectionTimeout="30000"
+                   maxConnections="20"
+                   acceptCount="10"
+                   maxThreads="5"
+                   minSpareThreads="5"
+                   port="8080"
+                   server="Server"
+                   protocol="org.apache.coyote.http11.Http11NioProtocol"/>
+        <Engine name="Catalina" defaultHost="localhost">
+            <!-- autoDeploy="false" doesn't automatically restart the serve on change class -->
+            <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="false"/>
+        </Engine>
+    </Service>
+</Server>

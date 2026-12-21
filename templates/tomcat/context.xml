@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <WatchedResource>WEB-INF/web.xml</WatchedResource>
+    <WatchedResource>${catalina.base}/conf/web.xml</WatchedResource>
+    <JarScanner scanAllDirectories="false" scanClassPath="false" scanManifest="false" />
+    <Resources cacheMaxSize="102400" cachingAllowed="true"/>
+    <!--<Manager pathname="" />--> <!-- Session information is not saved when restart -->
+</Context>
